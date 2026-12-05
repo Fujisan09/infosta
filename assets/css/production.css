@@ -1,0 +1,39 @@
+/* Public homepage additions. The original visual system remains in index.html. */
+.section-eyebrow{color:#97500e;font-size:.88rem;font-weight:700;letter-spacing:.08em;margin:0 0 12px}
+.community-cycle{grid-column:1/-1;border:1px solid #d6dfca;border-radius:18px;background:#fffaf1;color:#294334;padding:28px;margin-top:8px}
+.strength-slide .community-cycle h3{color:#173e30}
+.strength-slide .community-cycle a{color:#174936}
+.community-cycle-heading{max-width:760px}
+.community-cycle-heading h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.5;margin:0 0 14px;color:#173e30}
+.community-cycle-heading>p:last-child{line-height:1.9;margin:0;color:#324237}
+.cycle-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:25px 0 0;gap:26px}
+.cycle-steps li{background:#fff;border:1px solid #d6dfca;border-radius:14px;padding:22px;position:relative;min-width:0}
+.cycle-steps li+li:before{content:'→';position:absolute;left:-25px;top:34px;width:24px;text-align:center;color:#8d5a28;font-weight:700}
+.cycle-step-label{display:block;font-size:1.15rem;font-weight:900;color:#173e30;margin-bottom:8px}
+.cycle-steps p{margin:0;font-size:.98rem;line-height:1.8;color:#324237}
+.cycle-foundation{margin-top:14px;padding:18px 24px;border-radius:12px;background:#e2ead8;display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;color:#1c3e2e}
+.cycle-foundation p{margin:0;line-height:1.8;font-size:.95rem}
+.cycle-links{display:flex;flex-wrap:wrap;gap:10px 25px;margin:18px 0 0;font-size:.92rem;font-weight:700}
+.places-note{font-size:.93rem;line-height:1.9;color:#e6ede4;margin:12px 0;max-width:850px}
+.places-note a,.cycle-links a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.25em}
+.home-story{background:#fff9ef;border-block:1px solid #e7daca}
+.home-story-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,70px);align-items:center}
+.home-story figure{margin:0}
+.home-story figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.home-story figcaption{font-size:.78rem;line-height:1.8;color:#5b655b;margin-top:12px}
+.home-story-copy h2{font-size:clamp(1.9rem,3.1vw,2.8rem);line-height:1.5;margin:0 0 22px;color:#183e30;font-weight:900;letter-spacing:-.035em}
+.home-story-copy>p:not(.section-eyebrow){line-height:1.95;margin:0 0 16px;max-width:36em}
+.home-story-copy .btn{margin-top:12px}
+.strength-lead{max-width:36em}
+.strength-price-text{line-height:1.85}
+@media(max-width:760px){
+ .community-cycle{padding:22px 18px}
+ .cycle-steps{grid-template-columns:1fr;gap:22px;margin-top:20px}
+ .cycle-steps li{padding:19px 20px}
+ .cycle-steps li+li:before{content:'↓';top:-24px;left:calc(50% - 12px)}
+ .cycle-foundation{grid-template-columns:1fr;gap:8px;padding:19px 20px}
+ .home-story-grid{grid-template-columns:1fr;gap:26px}
+ .home-story figure img{aspect-ratio:16/10}
+ .home-story-copy h2{font-size:clamp(1.6rem,7vw,2.3rem)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

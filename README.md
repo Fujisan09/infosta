@@ -1,17 +1,21 @@
-# NPO法人 情報ステーション（公開前の確認版）
+# NPO法人 情報ステーション
 
-このリポジトリには、書き出した公開用のページだけを置いています。
-名簿の元データ・議事録・下書き・作業メモは入っていません。
-理事のページ（board/）にあるのはログイン画面と画面の部品だけで、お知らせや投稿などの中身は、ログインした理事にだけ、別のサーバー（Supabase）から届きます。
+このリポジトリはGitHub Pagesに配信する公開用ページです。
 
-- ページ：https://fujisan09.github.io/infosta/
-- 理事のページ（ログイン）：https://fujisan09.github.io/infosta/board/
+- 本番：https://fujisan09.github.io/infosta/
+- 歩み・沿革：https://fujisan09.github.io/infosta/history/
+- 本の寄贈：https://fujisan09.github.io/infosta/donate/
+- 寄付・会員として支える：https://fujisan09.github.io/infosta/support/
+- 理事専用ページ：https://fujisan09.github.io/infosta/board/
 
-検索エンジンに載せない設定（noindex・robots.txt）は、公開前の確認のためのものです。中身を隠す仕組みではありません。
+このリポジトリには公開用のページだけを置いています。更新時は編集元で変更し、公開用ファイルと動作を確認してから反映します。名簿の元データ、議事録、作業メモ、秘密鍵を置きません。
 
-ページの文章やデータを直すときは、元のソース（非公開で管理）を編集してから書き出し直します。
+理事専用ページにはログイン画面と画面の部品だけを置き、お知らせや投稿はログインした理事にだけ別サーバーから届きます。
 
-`.github/workflows/supabase-keepalive.yml` は、理事のページ（Supabase の無料プラン）が使われない日が続いて自動で止まらないよう、1日4回データベースに「SELECT 1」だけを送る定期実行です。表は読みません。接続には権限を持たない専用のロールを使い、パスワードは GitHub の Secret にだけ置いています。
+確認用の `/teian/` と `/review/` は本番のページ遷移から分離しています。確認用の理事案内は確認用ホームに戻るだけで、本番の認証サービスへ接続しません。確認用ページと理事専用ページには `noindex` を維持しています。
 
-文字（Webフォント）：Zen Kaku Gothic New・Outfit（どちらも SIL Open Font License 1.1。ライセンスの文書は assets/fonts/ にあります）
-理事のページの通信：supabase-js（MIT License。assets/js/vendor/supabase.js の先頭に記載）
+寄付と会員申込は、従来の公式サイト `www.infosta.org` の案内・申込へ接続します。GitHub Pages内にカード情報を収集するフォームや決済の秘密鍵を置きません。
+
+フォント：Zen Kaku Gothic New・Outfit（SIL Open Font License 1.1。ライセンスは `assets/fonts/`）。理事専用ページの通信：supabase-js（MIT License。`assets/js/vendor/supabase.js`）。
+
+`.github/workflows/supabase-keepalive.yml` は既存の無料プラン維持用の定期実行です。表は読みません。接続情報はGitHub Secretに保持します。

@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Disallow: /infosta/board/
+Disallow: /infosta/teian/
+Disallow: /infosta/review/
+
+Sitemap: https://fujisan09.github.io/infosta/sitemap.xml
