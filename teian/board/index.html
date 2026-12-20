@@ -27,11 +27,11 @@
 <link rel="stylesheet" href="../assets/css/lounge.css?v=3d6c026401">
 <script src="../assets/js/lounge-data.js?v=265549d73d" defer></script>
 <script src="../assets/js/lounge-model.js?v=fd40b86a4a" defer></script>
-<script src="../assets/js/lounge-view.js?v=033b8233b3" defer></script>
+<script src="../assets/js/lounge-view.js?v=6c59a445e4" defer></script>
 <script src="../assets/js/lounge.js?v=f2768da08d" defer></script>
 </head>
 <body class="page-board" id="page-start">
-<a class="skip-link" href="#main">本文へ移動</a>
+<a class="skip-link" href="#main" tabindex="0">本文へ移動</a>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbol-defs" width="0" height="0" aria-hidden="true" focusable="false">
   <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -58,10 +58,10 @@
 </svg>
 <header class="room-head">
   <div class="room-wrap room-head-row">
-    <a class="room-brand" href="../"><img src="../assets/img/infosta-logo.gif" width="250" height="60" alt="情報ステーション"><span class="sr-only"> 確認版ホームへ</span></a>
+    <a class="room-brand" href="../" tabindex="0"><img src="../assets/img/infosta-logo.gif" width="250" height="60" alt="情報ステーション"><span class="sr-only"> 確認版ホームへ</span></a>
     <span class="room-date">確認版 <time datetime="2026-12-21">2026.12.21</time> 更新</span>
     <nav aria-label="談話室の案内">
-      <a href="../#map"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-people"></use></svg>理事紹介</a>
+      <a href="../#map" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-people"></use></svg>理事紹介</a>
       <button type="button" data-lounge-action="reset" hidden><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-reset"></use></svg>リセット</button>
     </nav>
   </div>
@@ -134,8 +134,8 @@
   <div class="room-grid" id="room-grid" hidden>
     <div class="desk" id="desk">
       <nav class="room-tabs" id="room-tabs" aria-label="談話室の読みもの">
-        <a href="#topics" data-route="topics" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg>みんなの話題</a>
-        <a href="#news" data-route="news"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-news"></use></svg>お知らせ</a>
+        <a href="#topics" data-route="topics" aria-current="page" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg>みんなの話題</a>
+        <a href="#news" data-route="news" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-news"></use></svg>お知らせ</a>
       </nav>
       <div id="lounge-view"></div>
     </div>
@@ -183,14 +183,14 @@
     <p>連絡を読む場所です。お知らせも架空の例です。</p>
     <details data-reading="news"><summary>見学会の集合場所について</summary><p>見学に参加する方は、当日、図書館の入口にお集まりください。受付の横に案内板を出します。</p></details>
     <details data-reading="news"><summary>会報の見本ができました</summary><p>今号の特集は、本を一冊ずつ整える作業です。次回の集まりで見本をお配りします。</p></details>
-    <p><a class="text-link" href="../">確認版ホームへ戻る</a></p>
+    <p><a class="text-link" href="../" tabindex="0">確認版ホームへ戻る</a></p>
   </div>
   <div id="room-status" class="sr-only" role="status" aria-atomic="true"></div>
 </main>
 <footer class="room-foot">
   <div class="room-wrap">
-    <a href="../"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>確認版ホームへ</a>
-    <a href="../#map">理事の紹介</a>
+    <a href="../" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>確認版ホームへ</a>
+    <a href="../#map" tabindex="0">理事の紹介</a>
     <button type="button" data-lounge-action="reset" hidden>体験をリセット</button>
     <p>情報ステーション　確認版・<time datetime="2026-12-21">2026.12.21</time> 更新</p>
   </div>

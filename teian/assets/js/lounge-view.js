@@ -32,7 +32,7 @@ const createLoungeViews = store => {
   const sr = (...children) => txt('sr-only', children);
   const focusTitle = (text, id = 'view-title') => h('h2', { id, tabindex: '-1' }, text);
   const link = (route, className, ...children) => h('a', {
-    href: '#' + route, class: className, 'data-route': route
+    href: '#' + route, class: className, 'data-route': route, tabindex: '0'
   }, children);
   const action = (name, className, ...children) => h('button', {
     type: 'button', 'data-lounge-action': name, class: className
