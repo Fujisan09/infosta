@@ -217,11 +217,11 @@
     const person=members.get(id);
     if (!person) return;
     reading=id;
-    const words=person.confirmed.ownWords || person.example;
+    const words=person.confirmed.ownWords;
     el('pd-name').textContent=person.name;
     el('pd-title').textContent=person.title;
     el('pd-check').hidden=!person.nameNeedsCheck;
-    el('pd-label').textContent=person.example?'紹介文の見本':'ご紹介';
+    el('pd-label').textContent='ご紹介';
     el('pd-words').textContent=words || '';
     el('pd-bio').hidden=!words;
     const fields=domains(person).map(key=>{

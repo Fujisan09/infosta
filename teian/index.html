@@ -25,10 +25,10 @@
 <link rel="stylesheet" href="./assets/css/base.css?v=1b7904a6a0">
 <link rel="stylesheet" href="./assets/css/common.css?v=445839a849">
 <link rel="stylesheet" href="./assets/css/home.css?v=68fe24b974">
-<link rel="stylesheet" href="./assets/css/map.css?v=dc0cfd0627">
+<link rel="stylesheet" href="./assets/css/map.css?v=6e3567211f">
 <script src="./assets/js/guide.js?v=bb672145ab" defer></script>
 <script src="./assets/js/home.js?v=d210d179cd" defer></script>
-<script src="./assets/js/shelf.js?v=aabe0d8431" defer></script>
+<script src="./assets/js/shelf.js?v=254bfc34fe" defer></script>
 </head>
 <body class="page-home" id="page-start">
 <a class="skip-link" href="#main" tabindex="0">本文へ移動</a>
@@ -108,6 +108,7 @@
       <a href="#contact" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>相談窓口</a>
     </div>
     <div class="menu-side-links">
+      <a href="./history/#library-map" tabindex="0">民間図書館マップ<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></a>
       <a href="#strength" tabindex="0">情報ステーションの強み<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></a>
       <a href="#activities" tabindex="0">活動と運営のしくみ<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></a>
       <a href="#join" tabindex="0">関わり方とボランティア<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></a>
@@ -358,6 +359,7 @@
         <article class="library-daily" id="activity-libraries" aria-labelledby="library-title">
           <h3 id="library-title"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg>民間図書館</h3>
           <p>本を読んだり借りたりするほか、イベントに参加したり、スペースを使ったり。暮らしや年齢が変わっても、無理なくボランティアとして関われる環境も大切にしています。</p>
+          <a class="text-link" href="./history/#library-map" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>日本地図で民間図書館を見る<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
           <div id="review-catalog" class="catalogue">
             <p>図書館生活<span>外部サイト</span></p>
             <a href="https://www.librarylife.net/booksearch" target="_blank" rel="noopener noreferrer">
@@ -428,7 +430,9 @@
         <p class="eyebrow">情報ステーションの歩み</p>
         <h2 id="history-title" class="section-title">あの日の図書館を、<span class="phrase">覚えていますか。</span></h2>
         <p>駅前で本を集めた日。背表紙にシールを貼った手。空き家の押し入れから出てきた、古い新聞。2004年の活動開始から、最初の図書館づくり、存続の危機、集まれなかった時期まで、当時の記録をひもときます。</p>
-        <a href="./history/" class="btn">歩み・沿革を読む<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+        <div class="actions"><a href="./history/" class="btn">歩み・沿革を読む<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn--line" href="./history/#library-map" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>民間図書館マップ</a>
+        </div>
       </div>
     </div>
   </section>
@@ -437,12 +441,12 @@
     <div class="map-intro">
       <div>
         <h2 class="section-title" id="map-title">理事のつながり</h2>
-        <p class="section-lead">分野の異なる理事が、それぞれの言葉で、本のある交流の場を広げていきます。</p>
+        <p class="section-lead">読書、教育、福祉、建築など、さまざまな分野の人が、民間図書館の運営を支えています。</p>
       </div>
-      <aside class="lounge-access" aria-labelledby="board-entry-title">
+      <div class="lounge-access" role="group" aria-labelledby="board-entry-title">
         <h3 id="board-entry-title"><a href="./board/" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg>理事のページを試す<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></h3>
         <p>架空の話題で、気軽にひと言。<br>書いた内容はほかの人には届きません。</p>
-      </aside>
+      </div>
     </div>
     <div class="member-showcase" id="map-results" tabindex="-1">
       <div class="map-bar">
@@ -450,7 +454,7 @@
           <button type="button" data-view="books" aria-pressed="true" aria-controls="shelf-wall"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-books"></use></svg>本棚</button>
           <button type="button" data-view="list" aria-pressed="false" aria-controls="list-zone"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg>一覧・検索</button>
         </div>
-        <a class="sample-person" href="#person-m17" data-person="m17" data-origin="sample" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-book"></use></svg>藤井康平さんの紹介文を見る<span>見本</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></a>
+        <p class="shelf-size"><strong>25</strong>人の理事<span aria-hidden="true">・</span><strong>8</strong>つの分野</p>
       </div>
       <div id="shelf-wall" class="shelf-wall" hidden>
         <h3 class="sr-only">分野別の本棚</h3>
@@ -764,7 +768,7 @@
           <a class="person-link" data-person="m17" data-origin="list" href="#person-m17" tabindex="0">
             <span class="row-data"><strong class="person-name">藤井康平</strong><span class="person-job">建設会社の新規事業代表</span><span class="domain-labels"><span>企業・事業づくり</span><span>建築・IT</span></span></span>
             <span class="open-person">詳しく見る<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></span>
-          </a><p class="fallback-bio"><strong>紹介文の見本</strong>幼い頃から建築に親しみ、仕事は建設一筋。一級建築士・一級建築施工管理技士として建設現場を経験しました。現在は、まだ使える建材を次の現場で活かす新規事業を自ら立ち上げ、事業代表を務めています。</p>
+          </a>
         </li>
 <li id="person-m18" class="person-row cloth-indigo" data-member="m18">
           <a class="person-link" data-person="m18" data-origin="list" href="#person-m18" tabindex="0">
@@ -822,7 +826,7 @@
       <div id="member-feedback" class="sr-only" role="status" aria-atomic="true"></div>
     </div>
     <div class="map-info">
-      <p>※ は氏名の表記を確認中です。分野は仮の分類です。<br>藤井さんの紹介文は見本です。ほかの紹介文は、ご本人の確認を経て掲載します。</p>
+      <p>※ が付いた氏名は表記を確認中です。分野は仮の分類です。</p>
       <a class="text-link" href="#contact" tabindex="0"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg>ご相談は事務局へ<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a>
     </div>
   </div>
@@ -853,7 +857,7 @@
       <button type="button" data-person-step="1">次の人<svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"></use></svg></button>
     </nav>
   </dialog>
-  <script type="application/json" id="map-data">{"labels":{"all":"すべての分野","countSuffix":"人","rolePublic":"理事","title":"肩書き","domains":"分野","ownWords":"自分の言葉で","nameCheck":"氏名の表記を確認中です。"},"domains":[{"id":"books","label":"本・読書・図書館","description":"本や読書、図書館に関わる仕事や活動をしている人です。"},{"id":"education","label":"教育・保育・学び","description":"学校や保育の現場に関わる人と、いま学んでいる人です。"},{"id":"care","label":"医療・福祉・暮らし","description":"看護や福祉、暮らしの身近な場面に関わる仕事の人です。"},{"id":"community","label":"地域・行政・観光","description":"町会や市役所、観光協会など、地域に関わる立場の人です。"},{"id":"business","label":"企業・事業づくり","description":"企業に勤める人や、事業を営む人です。"},{"id":"space_tech","label":"建築・IT","description":"建築に関わる事業や、ITの仕事に携わる人です。"},{"id":"culture","label":"文化・表現・発信","description":"音楽や絵、ラジオ、言葉やコミュニケーションの仕事に関わる人です。"},{"id":"law","label":"法務","description":"法律に関わる仕事の人です。"}],"people":[{"id":"m01","name":"岡直樹","spokenName":"岡直樹","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"書店店主・地域団体代表・観光協会役員","provisionalDomains":["books","community"],"confirmedDomains":[],"confirmed":{}},{"id":"m02","name":"鈴木清美","spokenName":"鈴木清美","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"読書アドバイザー","provisionalDomains":["books"],"confirmedDomains":[],"confirmed":{}},{"id":"m03","name":"山口直樹","spokenName":"山口直樹","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"町会役員","provisionalDomains":["community"],"confirmedDomains":[],"confirmed":{}},{"id":"m04","name":"木村圭佑","spokenName":"木村圭佑","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"ITエンジニア","provisionalDomains":["space_tech"],"confirmedDomains":[],"confirmed":{}},{"id":"m05","name":"石井丈晴","spokenName":"石井丈晴","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"企業勤務","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m06","name":"澤田伊織","spokenName":"澤田伊織","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"図書館関連企業の営業","provisionalDomains":["books","business"],"confirmedDomains":[],"confirmed":{}},{"id":"m07","name":"岩岡未来","spokenName":"岩岡未来","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"和太鼓・似顔絵師","provisionalDomains":["culture"],"confirmedDomains":[],"confirmed":{}},{"id":"m08","name":"中村亮","spokenName":"中村亮","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"弁護士","provisionalDomains":["law"],"confirmedDomains":[],"confirmed":{}},{"id":"m09","name":"野澤智行","spokenName":"野澤智行","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"大学教授","provisionalDomains":["education"],"confirmedDomains":[],"confirmed":{}},{"id":"m10","name":"橋本結希","spokenName":"橋本結希","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"訪問美容師","provisionalDomains":["care"],"confirmedDomains":[],"confirmed":{}},{"id":"m11","name":"山本大輔","spokenName":"山本大輔","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"市役所勤務","provisionalDomains":["community"],"confirmedDomains":[],"confirmed":{}},{"id":"m12","name":"古庄那由可","spokenName":"古庄那由可","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"生命保険会社勤務","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m13","name":"吉田将英","spokenName":"吉田将英","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"会社代表・コンセプター","provisionalDomains":["business","culture"],"confirmedDomains":[],"confirmed":{}},{"id":"m14","name":"古川剛也","spokenName":"古川剛也","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"企業のコミュニケーション責任者","provisionalDomains":["business","culture"],"confirmedDomains":[],"confirmed":{}},{"id":"m15","name":"恒松珠美","spokenName":"恒松珠美","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"保育園園長","provisionalDomains":["education"],"confirmedDomains":[],"confirmed":{}},{"id":"m16","name":"福井誠","spokenName":"福井誠","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"学校法人理事長","provisionalDomains":["education"],"confirmedDomains":[],"confirmed":{}},{"id":"m17","name":"藤井康平","spokenName":"藤井康平","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"建設会社の新規事業代表","provisionalDomains":["business","space_tech"],"confirmedDomains":[],"confirmed":{},"example":"幼い頃から建築に親しみ、仕事は建設一筋。一級建築士・一級建築施工管理技士として建設現場を経験しました。現在は、まだ使える建材を次の現場で活かす新規事業を自ら立ち上げ、事業代表を務めています。"},{"id":"m18","name":"工藤巳知子","spokenName":"工藤巳知子","masked":false,"nameNeedsCheck":true,"appointmentConfirmed":true,"title":"看護師・会社代表","provisionalDomains":["care"],"confirmedDomains":[],"confirmed":{}},{"id":"m19","name":"柴田晃一","spokenName":"柴田晃一","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"作曲家","provisionalDomains":["culture"],"confirmedDomains":[],"confirmed":{}},{"id":"m20","name":"工藤浩樹","spokenName":"工藤浩樹","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"小売企業のソーシャルグッド事業部","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m21","name":"橋本知枝","spokenName":"橋本知枝","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"保育士・精神保健福祉士","provisionalDomains":["education","care"],"confirmedDomains":[],"confirmed":{}},{"id":"m22","name":"岡本暁","spokenName":"岡本暁","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"会社代表","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m23","name":"山口空","spokenName":"山口空","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"高専生・会社代表","provisionalDomains":["education","business"],"confirmedDomains":[],"confirmed":{}},{"id":"m24","name":"竹口朋希","spokenName":"竹口朋希","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"印刷会社取締役","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m25","name":"豊山希巳江","spokenName":"豊山希巳江","masked":false,"nameNeedsCheck":true,"appointmentConfirmed":true,"title":"認定司書・ラジオパーソナリティ","provisionalDomains":["books","culture"],"confirmedDomains":[],"confirmed":{}}]}</script>
+  <script type="application/json" id="map-data">{"labels":{"all":"すべての分野","countSuffix":"人","rolePublic":"理事","title":"肩書き","domains":"分野","ownWords":"自分の言葉で","nameCheck":"氏名の表記を確認中です。"},"domains":[{"id":"books","label":"本・読書・図書館","description":"本や読書、図書館に関わる仕事や活動をしている人です。"},{"id":"education","label":"教育・保育・学び","description":"学校や保育の現場に関わる人と、いま学んでいる人です。"},{"id":"care","label":"医療・福祉・暮らし","description":"看護や福祉、暮らしの身近な場面に関わる仕事の人です。"},{"id":"community","label":"地域・行政・観光","description":"町会や市役所、観光協会など、地域に関わる立場の人です。"},{"id":"business","label":"企業・事業づくり","description":"企業に勤める人や、事業を営む人です。"},{"id":"space_tech","label":"建築・IT","description":"建築に関わる事業や、ITの仕事に携わる人です。"},{"id":"culture","label":"文化・表現・発信","description":"音楽や絵、ラジオ、言葉やコミュニケーションの仕事に関わる人です。"},{"id":"law","label":"法務","description":"法律に関わる仕事の人です。"}],"people":[{"id":"m01","name":"岡直樹","spokenName":"岡直樹","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"書店店主・地域団体代表・観光協会役員","provisionalDomains":["books","community"],"confirmedDomains":[],"confirmed":{}},{"id":"m02","name":"鈴木清美","spokenName":"鈴木清美","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"読書アドバイザー","provisionalDomains":["books"],"confirmedDomains":[],"confirmed":{}},{"id":"m03","name":"山口直樹","spokenName":"山口直樹","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"町会役員","provisionalDomains":["community"],"confirmedDomains":[],"confirmed":{}},{"id":"m04","name":"木村圭佑","spokenName":"木村圭佑","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"ITエンジニア","provisionalDomains":["space_tech"],"confirmedDomains":[],"confirmed":{}},{"id":"m05","name":"石井丈晴","spokenName":"石井丈晴","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"企業勤務","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m06","name":"澤田伊織","spokenName":"澤田伊織","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"図書館関連企業の営業","provisionalDomains":["books","business"],"confirmedDomains":[],"confirmed":{}},{"id":"m07","name":"岩岡未来","spokenName":"岩岡未来","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"和太鼓・似顔絵師","provisionalDomains":["culture"],"confirmedDomains":[],"confirmed":{}},{"id":"m08","name":"中村亮","spokenName":"中村亮","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"弁護士","provisionalDomains":["law"],"confirmedDomains":[],"confirmed":{}},{"id":"m09","name":"野澤智行","spokenName":"野澤智行","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"大学教授","provisionalDomains":["education"],"confirmedDomains":[],"confirmed":{}},{"id":"m10","name":"橋本結希","spokenName":"橋本結希","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"訪問美容師","provisionalDomains":["care"],"confirmedDomains":[],"confirmed":{}},{"id":"m11","name":"山本大輔","spokenName":"山本大輔","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"市役所勤務","provisionalDomains":["community"],"confirmedDomains":[],"confirmed":{}},{"id":"m12","name":"古庄那由可","spokenName":"古庄那由可","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"生命保険会社勤務","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m13","name":"吉田将英","spokenName":"吉田将英","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"会社代表・コンセプター","provisionalDomains":["business","culture"],"confirmedDomains":[],"confirmed":{}},{"id":"m14","name":"古川剛也","spokenName":"古川剛也","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"企業のコミュニケーション責任者","provisionalDomains":["business","culture"],"confirmedDomains":[],"confirmed":{}},{"id":"m15","name":"恒松珠美","spokenName":"恒松珠美","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"保育園園長","provisionalDomains":["education"],"confirmedDomains":[],"confirmed":{}},{"id":"m16","name":"福井誠","spokenName":"福井誠","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"学校法人理事長","provisionalDomains":["education"],"confirmedDomains":[],"confirmed":{}},{"id":"m17","name":"藤井康平","spokenName":"藤井康平","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"建設会社の新規事業代表","provisionalDomains":["business","space_tech"],"confirmedDomains":[],"confirmed":{}},{"id":"m18","name":"工藤巳知子","spokenName":"工藤巳知子","masked":false,"nameNeedsCheck":true,"appointmentConfirmed":true,"title":"看護師・会社代表","provisionalDomains":["care"],"confirmedDomains":[],"confirmed":{}},{"id":"m19","name":"柴田晃一","spokenName":"柴田晃一","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"作曲家","provisionalDomains":["culture"],"confirmedDomains":[],"confirmed":{}},{"id":"m20","name":"工藤浩樹","spokenName":"工藤浩樹","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"小売企業のソーシャルグッド事業部","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m21","name":"橋本知枝","spokenName":"橋本知枝","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"保育士・精神保健福祉士","provisionalDomains":["education","care"],"confirmedDomains":[],"confirmed":{}},{"id":"m22","name":"岡本暁","spokenName":"岡本暁","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"会社代表","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m23","name":"山口空","spokenName":"山口空","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"高専生・会社代表","provisionalDomains":["education","business"],"confirmedDomains":[],"confirmed":{}},{"id":"m24","name":"竹口朋希","spokenName":"竹口朋希","masked":false,"nameNeedsCheck":false,"appointmentConfirmed":true,"title":"印刷会社取締役","provisionalDomains":["business"],"confirmedDomains":[],"confirmed":{}},{"id":"m25","name":"豊山希巳江","spokenName":"豊山希巳江","masked":false,"nameNeedsCheck":true,"appointmentConfirmed":true,"title":"認定司書・ラジオパーソナリティ","provisionalDomains":["books","culture"],"confirmedDomains":[],"confirmed":{}}]}</script>
 </section>
   <section class="major-section join" id="join" aria-labelledby="join-title">
     <div class="wrap">
@@ -962,6 +966,7 @@
         <a href="#strength">私たちの強み</a>
         <a href="#activities">活動を知る</a>
         <a href="./history/">歩み・沿革</a>
+        <a href="./history/#library-map" tabindex="0">民間図書館マップ</a>
         <a href="#mission">活動理念</a>
       </div>
       <div>

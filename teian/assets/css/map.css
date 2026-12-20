@@ -1,7 +1,7 @@
 /* 分野をまたぐ理事は、同じ色・同じ名前の本で表示。 */
 .people-section { background: var(--paper); }
 .map-intro, .map-info, .map-bar, .results-head, .lounge-access a, .view-picker,
-.view-picker button, .sample-person, .shelf-help, .shelf-help span,
+.view-picker button, .shelf-help, .shelf-help span,
 .domain-rack h4 button, .shelf-ledges, .book-run, .spine, .rack-select,
 .person-link, .open-person, .domain-labels, .member-search, .pd-kicker,
 .pd-domains, .pd-actions, .pd-browse, .pd-browse button { display: flex; align-items: center; }
@@ -25,9 +25,12 @@
 .map-bar { justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 14px; }
 .map-bar:empty { display: none; }
 @media screen and (scripting: enabled) {
-  /* 本棚の準備中も「見本」へのリンクを同じ位置に保つ。 */
+  /* 本棚の読み込み前後で表示の切り替え位置を保つ。 */
   .members:not(.with-shelves) .view-picker[hidden] { display: flex !important; visibility: hidden; }
 }
+.shelf-size { color: var(--quiet); font-size: .93rem; line-height: 1.6; }
+.shelf-size strong { font: bold 1.32em var(--book); color: var(--pine); margin-right: .14em; }
+.shelf-size span { margin-inline: .28em; }
 .view-picker {
   padding: 4px;
   max-width: 100%;
@@ -35,7 +38,7 @@
   background: #e6e9df;
   gap: 4px;
 }
-.view-picker button, .sample-person {
+.view-picker button {
   gap: .5em;
   color: var(--pine);
   line-height: 1.5;
@@ -45,8 +48,6 @@
 }
 .view-picker button { padding: 9px 26px; border-radius: 9px; }
 .view-picker [aria-pressed=true] { background: var(--pine); color: white; box-shadow: 0 2px 6px #2d37221c; }
-.sample-person { font-size: .97rem; }
-.sample-person span { background: #ffe6b1; color: #653c05; font-size: .82rem; padding: 2px 7px; border-radius: 5px; }
 .shelf-wall {
   border: 1px solid #e4d7bf;
   border-radius: 18px;
@@ -267,9 +268,6 @@
   padding: .22em .68em;
 }
 .open-person { justify-content: flex-end; gap: .2em; color: var(--green); font-size: .91rem; font-weight: 700; }
-.fallback-bio { padding: 6px 36px 16px; background: #fffdf8; }
-.fallback-bio strong { display: block; color: var(--rust); }
-.with-shelves .fallback-bio { display: none; }
 .members:not(.with-shelves) .open-person { display: none; }
 .list-tail { display: flex; flex-wrap: wrap; gap: 7px 20px; justify-content: space-between; margin-block: 12px; }
 .people-list:has(.person-row:target) .person-row:target { outline: 2px solid var(--green); }
@@ -433,11 +431,10 @@
   .lounge-access p { font-size: .87rem; line-height: 1.65; }
   .lounge-access p br { display: none; }
   .lounge-access a { font-size: 1.05rem; }
-  .map-bar { gap: 4px 12px; margin-bottom: 5px; }
+  .map-bar { gap: 8px 12px; margin-bottom: 9px; }
+  .shelf-size { display: none; }
   .view-picker { flex: 1 0 min(100%,310px); }
   .view-picker button { gap: .38em; flex: auto; padding: 7px 8px; font-size: .96rem; }
-  .sample-person { margin-inline: auto; font-size: .925rem; gap: .4em; }
-  .sample-person span { font-size: .78rem; padding-inline: 5px; }
   .shelf-wall { padding: 14px 12px 6px; border-radius: 13px; }
   .shelf-help { margin-inline: 2px; font-size: .86rem; gap: 2px 8px; }
   .shelf-help span { font-size: .82rem; }
@@ -469,7 +466,6 @@
   .pd-actions { margin-top: 7px; gap: 0 10px; }
   .pd-actions .text-link { font-size: .875rem; }
   .pd-browse { margin-top: 4px; }
-  .fallback-bio { padding-inline: 18px; }
 }
 @media (max-width: 380px) {
   .compact-shelf .rack-mobile { gap: 4px; grid-template-columns: 44px minmax(0,1fr) 44px; }
@@ -477,15 +473,14 @@
   .compact-shelf .rack-mobile .icon { right: 5px; }
   .shelf-wall { padding-inline: 10px; }
   .domain-labels span { font-size: .81rem; }
-  .sample-person { font-size: .885rem; gap: .35em; }
   .person-link { padding-inline: 6px; }
   .pd-actions { display: block; }
 }
 .large-copy .map-intro, .large-copy .view-picker, .large-copy .person-link,
 .large-copy .row-data > *, .large-copy .pd-fields p span { display: block; }
 .large-copy .map-intro .lounge-access { margin-top: 14px; }
-.large-copy .view-picker button, .large-copy .sample-person { width: 100%; padding: 8px 2px; }
-.large-copy :is(.pd-actions .text-link, .pd-browse, .view-picker button, .sample-person, .lounge-access a, .domain-labels) { flex-wrap: wrap; }
+.large-copy .view-picker button { width: 100%; padding: 8px 2px; }
+.large-copy :is(.pd-actions .text-link, .pd-browse, .view-picker button, .lounge-access a, .domain-labels) { flex-wrap: wrap; }
 .large-copy .rack-mobile { grid-template-columns: 1fr 1fr; }
 .large-copy .rack-mobile .rack-select { grid-area: 1 / 1 / 2 / 3; }
 .large-copy .domain-rack .book-run { flex-wrap: wrap; padding-inline: 0; gap: 12px 7px; }
@@ -499,6 +494,6 @@
 .large-copy .pd-fields p span { margin-left: 0; }
 @media print {
   .map-bar, .shelf-wall, .list-search, .list-tail, .results-head, .lounge-access, .open-person, .map-info a { display: none !important; }
-  #list-zone[hidden], .person-row[hidden], .with-shelves .fallback-bio { display: block !important; }
+  #list-zone[hidden], .person-row[hidden] { display: block !important; }
   .person-link { padding-block: 7px; min-height: 0; }
 }
