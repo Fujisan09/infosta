@@ -1,0 +1,304 @@
+/* 大宮台の事例。最初に完成した部屋、本文では片づけ前後の同じ和室を並べる。 */
+.house-top {
+  background: linear-gradient(128deg, #faf8ef 0%, #fbf8f0 63%, #f2ebda);
+  padding-bottom: clamp(26px,4vw,58px);
+}
+.house-intro {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.04fr);
+  align-items: center;
+  gap: clamp(27px,5vw,80px);
+  margin-block: clamp(12px,2.2vw,34px) clamp(25px,3vw,40px);
+}
+.house-intro .page-title { margin-block: 14px 20px; font-size: clamp(2.2rem, 4.35vw,3.8rem); }
+.house-intro .page-title span { display: block; }
+.house-first { font-size: clamp(1.02rem, 1.23vw, 1.16rem); line-height: 2.04; max-width: 27em; }
+.house-photo { min-width: 0; }
+.photo-frame {
+  background: #e6e6d9;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+}
+.house-intro .photo-frame {
+  aspect-ratio: 4/3;
+  border-radius: 5px 29px 5px 29px;
+  box-shadow: 0 8px 23px #58441916;
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: contain; transition: transform .44s var(--ease); }
+.house-photo figcaption { line-height: 1.74; color: var(--quiet); margin-top: 13px; font-size: .96rem; }
+.house-photo figcaption span {
+  display: block;
+  color: var(--pine);
+  font-weight: 700;
+  font-size: 1.16rem;
+  margin-bottom: 3px;
+}
+.house-intro figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  font-size: .855rem;
+  margin-top: 6px;
+}
+.house-intro figcaption span { font-size: .92rem; font-weight: 500; margin: 0; }
+.house-intro figcaption a {
+  color: var(--quiet);
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  min-height: 44px;
+}
+.house-name {
+  display: flex;
+  align-items: center;
+  gap: 6px 20px;
+  border-block: 1px solid #dedaca;
+  padding-block: 19px;
+}
+.house-name > .icon { color: #a24c27; font-size: 2rem; stroke-width: 1.4; }
+.house-name p { color: var(--pine); font-weight: 700; font-size: 1.12rem; line-height: 1.56; }
+.house-name span { font-size: .915rem; color: var(--quiet); }
+.house-name a { margin-left: auto; }
+.house-opening { max-width: 49rem; }
+.photo-line {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  gap: min(1.35vw,19px);
+  margin-top: clamp(24px, 3vw,43px);
+}
+.room-direction { color: var(--green); font-size: 1.8rem; padding-top: min(10vw, 125px); }
+.room-direction .icon { stroke-width: 1.5; }
+.room-source { margin-top: 13px; font-size: .86rem; text-align: right; color: var(--quiet); }
+.room-source a { font-size: .91rem; }
+.house-days {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  margin-top: clamp(25px,3vw,47px);
+  gap: 19px;
+  line-height: 1.92;
+}
+.house-days article { padding: clamp(21px,3vw,40px); border-radius: 14px; background-color: var(--linen); }
+.house-days article:nth-child(2) { background-color: var(--mint); }
+.house-days h3, .noro-note h3 { margin-block: .5em; font-family: var(--serif); letter-spacing: .015em; }
+.house-days .text-link { margin-top: 11px; }
+.house-cycle { background: #f1f5ef; }
+.house-stages { list-style: none; margin-top: 32px; }
+.house-stages li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: 6px 21px;
+  padding-block: 25px;
+  border-top: 1px solid #cdd8cc;
+}
+.house-stages li:last-child { padding-bottom: 14px; }
+.house-stages li h3 { font-size: clamp(1.12rem,1.63vw,1.28rem); }
+.house-stages li p { grid-column: 2; line-height: 1.95; max-width: 50em; }
+.house-links { display: flex; flex-wrap: wrap; gap: 1px 25px; }
+.house-links a { font-size: .95rem; }
+.noro-note {
+  margin-top: 34px;
+  padding: clamp(22px,4vw,43px);
+  background: white;
+  border-radius: 4px 24px;
+  border-left: 4px solid #cf9744;
+}
+.noro-note .house-links { margin-top: 9px; }
+.service-contacts .host { margin-block: 15px 1px; font-size: .94rem; color: var(--quiet); }
+.service-contact .service-warning { margin-top: 16px; }
+.service-contacts article { display: flex; flex-direction: column; }
+.service-contacts article > .text-link { margin-top: 7px; margin-bottom: auto; align-self: start; font-size: .93rem; }
+.service-contacts article > .btn { padding-inline: 9px; }
+/* 開いた写真を拡大し、縦長と横長を切り替えても「前へ」「次へ」を同じ位置に保つ。 */
+.photo-trigger, .photo-trigger span, .photo-tools, .photo-tools button, .photo-display {
+  display: flex;
+  align-items: center;
+}
+.photo-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: end;
+  align-items: end;
+  padding: 12px;
+  background: transparent;
+}
+.photo-trigger:focus-visible { outline: 3px solid #ffc631; outline-offset: -5px; box-shadow: inset 0 0 0 8px #07251e; }
+.photo-trigger span {
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 700;
+  border-radius: 30px;
+  padding: 5px 15px;
+  background-color: #123b32eb;
+  gap: 9px;
+  color: white;
+  border: 1px solid #ffffffb5;
+  line-height: 1.4;
+}
+.photo-trigger span::before {
+  content: "";
+  display: block;
+  width: .89em;
+  height: .89em;
+  flex: none;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+.photo-panel { width: 910px; }
+#position-photo {
+  display: inline-block;
+  margin-left: .74em;
+  white-space: nowrap;
+  color: var(--quiet);
+  font-size: .82em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.photo-content { padding: 0 var(--panel-pad) max(14px,env(safe-area-inset-bottom)); }
+.photo-display {
+  background-color: #142c25;
+  margin-inline: calc(-1 * var(--panel-pad));
+  height: min(65vh,72vw,640px);
+  height: min(max(180px,90dvh - 249px),72vw,653px);
+  justify-content: center;
+  touch-action: pan-y pinch-zoom;
+}
+.photo-pane { width: 100%; height: 100%; overflow: auto; }
+.photo-pane img { width: 100%; height: 100%; object-fit: contain; }
+.photo-pane:focus-visible { outline: 3px solid #ffb740; outline-offset: -5px; }
+.photo-display.enlarged { touch-action: auto; }
+.enlarged .photo-pane { display: flex; overscroll-behavior: contain; }
+.enlarged img { flex: none; max-width: none; margin: auto; }
+.enlarged ~ .photo-caption #photo-note { display: none; }
+.photo-tools { margin-block: 12px 8px; justify-content: space-between; color: var(--quiet); gap: 7px; }
+#zoom-photo { background: transparent; border: 1px solid var(--line); font-size: .91rem; padding-inline: 12px; }
+#zoom-photo:disabled { color: var(--quiet); cursor: wait; }
+.photo-tools button {
+  border-radius: 24px;
+  color: var(--pine);
+  background-color: var(--mint);
+  min-height: 48px;
+  min-width: 44px;
+  gap: 7px;
+  line-height: 1.45;
+  padding: 6px 18px;
+  justify-content: center;
+  font-weight: 700;
+}
+.photo-content .text-link { font-size: .91rem; }
+.photo-caption { min-height: 3.5em; }
+.missing-photo {
+  background: var(--linen);
+  color: var(--quiet);
+  display: grid;
+  align-content: center;
+  height: 100%;
+  width: 100%;
+  padding: 18px;
+  text-align: center;
+  font-size: .945rem;
+  line-height: 1.64;
+}
+@media (hover: hover) {
+  .photo-trigger:hover span { background-color: var(--pine); }
+  .photo-frame:has(.photo-trigger:hover) img { transform: scale(1.035); }
+  .photo-tools button:hover, #zoom-photo:hover:enabled { background: #d4e7da; }
+}
+@media (max-width: 915px) {
+  .house-intro { gap: 22px; }
+  .house-intro .page-title { margin-block: 10px 13px; }
+  .house-first { line-height: 1.86; }
+  .house-intro .service-nav { gap: 4px 14px; }
+  .house-name { gap: 5px 15px; }
+  .house-days .eyebrow { font-size: .88rem; }
+  .house-days { gap: 14px; }
+  .house-stages li { gap: 5px 15px; }
+}
+@media (max-width: 765px) {
+  .house-intro, .photo-line, .house-days { grid-template-columns: minmax(0,1fr); }
+  .house-intro, .house-top .wrap, .house-story .wrap { max-width: 610px; }
+  .house-intro { margin-block: 6px 10px; }
+  .house-intro .page-title { font-size: clamp(1.95rem,9.15vw,2.54rem); margin-block: 9px 12px; }
+  .house-first { font-size: 1rem; max-width: none; }
+  .house-name { display: block; padding-block: 17px 7px; }
+  .house-name > .icon { display: none; }
+  .house-name a { display: flex; justify-content: start; margin-top: 6px; }
+  .house-intro figcaption { margin-top: 10px; }
+  .photo-line { gap: 12px; }
+  .room-direction { padding: 0; transform: rotate(90deg); width: fit-content; margin-inline: auto; font-size: 1.7rem; }
+  .house-photo figcaption { margin-top: 10px; }
+  .house-photo figcaption span { margin-bottom: 0; }
+  .room-source { text-align: left; margin-top: 11px; }
+  .house-days { margin-top: 19px; }
+  .house-days article { padding-bottom: 12px; }
+  .house-days .text-link { margin-top: 5px; }
+  .house-stages { margin-top: 24px; }
+  .house-stages li p { grid-column: 1 / -1; }
+  .house-stages li { gap: 9px 13px; padding-block: 20px; }
+  .house-links a { font-size: .92rem; }
+  .noro-note { padding: 20px; margin-top: 22px; }
+  .service-contacts article > .text-link { margin-top: 3px; }
+  .service-contacts .host { margin-block: 7px 0; }
+  .service-email { margin-top: 2px; }
+}
+@media (max-width: 560px) {
+  .photo-trigger { padding: 9px; }
+  .photo-trigger span { padding-inline: 12px; font-size: .81rem; gap: 7px; }
+  .photo-caption { font-size: .975rem; min-height: 5.25em; }
+  .photo-tools button { font-size: .94rem; padding-inline: 12px; gap: 6px; }
+  .room-source a { font-size: .8625rem; }
+  .house-days .text-link { font-size: .93rem; }
+}
+@media (max-width: 365px) {
+  .house-intro .service-nav a { font-size: .91rem; }
+  .house-intro .service-nav .btn { padding-inline: 13px; }
+  .service-contacts article > .btn { font-size: .915rem; }
+}
+@media (orientation:landscape) and (max-height:530px) and (min-width:546px) {
+  .photo-content {
+    display: grid;
+    grid-template-columns: minmax(0,1.5fr) minmax(212px,1fr);
+    gap: 0 15px;
+    padding: 0 13px 0 0;
+  }
+  .photo-display { margin: 0; grid-area: 1 / 1 / 4 / 2; height: calc(100dvh - 69px); }
+  .photo-tools button { gap: 3px; padding-inline: 9px; font-size: .9rem; }
+  .photo-tools button .icon { display: none; }
+  #zoom-photo { padding-inline: 6px; font-size: .86rem; }
+  .photo-caption { font-size: .888rem; }
+  .photo-tools { font-size: .86rem; }
+}
+:root.large-copy :is(.house-intro,.photo-line,.house-days,.photo-content,.house-name) { display: block; }
+:root.large-copy .house-intro .house-photo, :root.large-copy .house-days article + article { margin-top: 14px; }
+:root.large-copy .room-direction { display: block; padding: 0; transform: rotate(90deg); width: fit-content; margin: 8px auto; }
+:root.large-copy .house-stages li { display: block; }
+:root.large-copy .photo-tools button { padding-inline: 9px; }
+:root.large-copy .photo-tools { flex-wrap: wrap; }
+:root.large-copy #photo-title { font-size: 1rem; word-break: keep-all; overflow-wrap: anywhere; }
+:root.large-copy #position-photo { margin-inline-start: .3em; }
+:root.large-copy #zoom-photo { order: 1; width: 100%; }
+:root.large-copy .photo-tools .icon, :root.large-copy .house-name .icon:first-child { display: none; }
+:root.large-copy .photo-content { padding-inline: var(--panel-pad); }
+:root.large-copy .photo-frame { min-height: 7em; }
+:root.large-copy .photo-frame:has(.missing-photo) { aspect-ratio: auto; }
+:root.large-copy .photo-caption { min-height: 0; }
+@media print {
+  .house-intro { grid-template-columns: 1.4fr 1fr; gap: 14px; margin: 0 0 15px; }
+  .house-intro .page-title { font-size: 23pt; }
+  .house-first { font-size: 11pt; line-height: 1.72; }
+  .house-name { padding-block: 8px; }
+  .photo-trigger, .room-direction { display: none; }
+  .photo-line, .house-days { grid-template-columns: 1fr 1fr; break-inside: avoid; gap: 18px; margin-top: 20px; }
+  .house-days article, .house-stages li { padding: 12px 0; }
+  .house-days h3 { font-size: 13pt; }
+  .house-stages li, .noro-note { break-inside: avoid; }
+  .noro-note { padding: 10px 14px; }
+  .room-source a, .house-links a { min-height: 0; }
+}

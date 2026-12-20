@@ -1,0 +1,137 @@
+/* 寄贈・支援・空き家。相談先、確認版の注意書き、次の行き先を統一。 */
+.service-body { max-width: 960px; }
+.service-nav, .service-email, .service-contacts, .service-columns, .share-block,
+.service-address, .service-related { display: flex; }
+.service-nav {
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  gap: 6px 22px;
+}
+.service-figure { position: relative; }
+.service-figure img { width: 100%; border-radius: 5px 28px 5px 28px; }
+.service-figure figcaption {
+  font-size: .8625rem;
+  line-height: 1.68;
+  margin-top: 10px;
+  color: var(--quiet);
+}
+.service-columns { gap: min(7vw,99px); align-items: center; }
+.service-columns > * { flex: 1 1 0; min-width: 0; }
+.service-columns .service-figure { flex: .8 1 0; }
+.service-columns .section-lead { line-height: 1.95; }
+.service-columns p + p { margin-top: 1em; }
+.service-columns p + .text-link { margin-top: .6em; }
+.service-contact { background-color: var(--paper); }
+.service-contact .section-title { font-size: clamp(1.92rem, 2.07vw + 1rem,2.9rem); }
+.service-contacts { gap: clamp(14px,2vw,25px); margin-block: 32px 18px; }
+.service-contacts > article {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1px solid #deddd0;
+  background: var(--white);
+  padding: clamp(20px,2.4vw,32px);
+  border-radius: 16px;
+}
+.service-contacts h3 { font-size: clamp(1.155rem,1vw + .6rem,1.35rem); }
+.service-contacts h3 + p { margin-top: .7em; }
+.service-contacts .btn { width: 100%; }
+.service-contacts .btn + p { text-align: center; margin-top: 5px; }
+.service-address, .service-email {
+  gap: 4px .8em;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.service-email > span { font-size: .975rem; line-height: 1.68; color: var(--pine); }
+.service-email .text-link { font-size: .857rem; }
+.service-contacts .copy-status, .service-address .copy-status { font-size: .825rem; line-height: 1.6; margin-top: 0; }
+.service-contacts .copy-status { margin-bottom: 5px; }
+.service-contacts .copy-status:empty { min-height: 1.75em; }
+.service-address {
+  border: 1px solid #e5ddcb;
+  background-color: var(--paper);
+  padding: clamp(15px,2.2vw,23px) clamp(16px,3vw,32px) 8px;
+  border-radius: 12px;
+}
+.service-address > p:first-child {
+  white-space: pre-line;
+  line-height: 1.86;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: clamp(1.045rem, .9vw + .55rem,1.16rem);
+}
+.service-address .copy-status { width: 100%; min-height: 1.67em; }
+.service-address .copy-status:empty { min-height: .6em; }
+.service-warning {
+  padding: 12px 16px;
+  border-left: 3px solid var(--gold,#e09527);
+  background-color: var(--cream);
+  line-height: 1.77;
+  font-size: .922rem;
+}
+.service-warning strong { color: #77431a; }
+.service-related { flex-wrap: wrap; align-items: stretch; gap: 15px; margin-top: 43px; }
+.service-related > * { flex: 1 1 320px; min-width: 0; }
+.service-related .more-pair { color: var(--quiet); font-size: .935rem; line-height: 1.75; }
+.service-related .more-pair strong { margin-top: 4px; }
+.share-block { align-items: start; gap: min(5vw,80px); }
+.share-block > * { flex: 1 1 0; min-width: 0; }
+.share-block .section-label + h2 { margin-top: 14px; font-size: clamp(1.7rem,1.4vw + 1rem,2.25rem); }
+.share-block h2 + p { margin-top: .92em; }
+.share-block .actions { margin-top: 12px; }
+.share-block .copy-preview { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ordinal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 1.025rem/1 var(--book);
+  width: 1.82em;
+  height: 1.82em;
+  background: #f3d597;
+  border-radius: 50%;
+  color: #342f1c;
+  flex: none;
+  font-variant-numeric: lining-nums;
+}
+@media (max-width: 900px) {
+  .service-contacts { gap: 14px; }
+  .service-columns { align-items: start; gap: 4vw; }
+  .service-email { margin-top: 6px; gap: 0 .8em; }
+  .service-email .text-link { font-size: .9rem; }
+}
+@media (max-width: 765px) {
+  .service-columns, .service-contacts, .share-block { display: grid; grid-template-columns: minmax(0,1fr); }
+  .service-columns { gap: 20px; }
+  .service-contacts { margin-top: 22px; }
+  .service-body, .service-columns { max-width: 610px; }
+  .service-columns .service-figure { width: 100%; }
+  .service-related { margin-top: 26px; }
+  .service-related .more-pair strong { font-size: 1.06rem; }
+  .share-block { gap: 18px; }
+  .service-contacts .btn + p { min-height: 44px; }
+  .service-nav { gap: 2px 15px; margin-top: 14px; }
+  .service-contact .section-title { font-size: clamp(1.65rem, 5.52vw + .6rem, 2.29rem); }
+}
+@media (max-width: 555px) {
+  .service-email .text-link { font-size: .9rem; }
+  .service-related .more-pair { padding: 18px 16px; gap: 14px; }
+  .share-block .copy-preview { font-size: .96rem; }
+  .service-contacts > article { padding: 20px 18px 14px; }
+  .share-block .actions .btn { flex: 1 1 100%; }
+  .share-block .actions { justify-content: center; }
+}
+:root.large-copy :is(.service-columns,.service-contacts,.share-block) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+}
+@media print {
+  .service-columns, .service-contacts, .share-block { display: block; }
+  .service-contacts > *, .service-address, .service-related { break-inside: avoid; }
+  .service-contacts article, .service-address, .service-figure { margin: 10px 0; }
+  .service-figure { width: 56%; }
+  .service-contacts article { padding: 14px; }
+  .share-block { display: none; }
+  .service-contacts .btn, .service-address .btn { color: black; border: none; background: none; min-height: 0; padding: 0; }
+  .service-email button, .service-address button, .service-nav, .copy-status { display: none; }
+}
